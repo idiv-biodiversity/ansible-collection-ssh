@@ -6,22 +6,6 @@
   become: yes
 
 # -----------------------------------------------------------------------------
-# authorized keys
-# -----------------------------------------------------------------------------
-
-- name: deploy authorized keys
-  ansible.builtin.include_tasks: 'authorized-keys.yml'
-  when:
-    - >-
-      ssh_users |
-        default([]) |
-        selectattr('authorized_keys', 'defined') |
-        list |
-        length > 0
-  tags:
-    - ssh-authorized-keys
-
-# -----------------------------------------------------------------------------
 # known hosts
 # -----------------------------------------------------------------------------
 
@@ -168,5 +152,21 @@
   tags:
     - service
     - ssh-service
+
+# -----------------------------------------------------------------------------
+# authorized keys
+# -----------------------------------------------------------------------------
+
+- name: deploy authorized keys
+  ansible.builtin.include_tasks: 'authorized-keys.yml'
+  when:
+    - >-
+      ssh_users |
+        default([]) |
+        selectattr('authorized_keys', 'defined') |
+        list |
+        length > 0
+  tags:
+    - ssh-authorized-keys
 
 ...
